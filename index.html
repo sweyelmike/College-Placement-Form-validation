@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Achievement Form - AUBIT Trichy</title>
+<style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    background-color: #f4f4f4; 
+}
+
+
+    
+    .background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('third-photo.png') no-repeat center center;
+        background-size: cover;
+        z-index: -2;
+    }
+
+    
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%; 
+        backdrop-filter: blur(5px);
+        background: rgba(255, 255, 255, 0.3);
+        z-index: -1;
+    }
+
+    .form-container {
+        position: relative;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 20px;
+        border-radius: 10px;
+        width: 350px;
+        z-index: 2;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .form-header img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .form-header h2 {
+        text-align: center;
+        margin: 0 0 15px;
+        color: #0D47A1;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+        position: relative;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #f8f8f8;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #007BFF;
+    }
+
+    .icon {
+        position: absolute;
+        right: 10px;
+        top: 35px;
+        font-size: 16px;
+    }
+
+    .icon.valid {
+        color: #28a745;
+    }
+
+    .icon.invalid {
+        color: #dc3545;
+    }
+
+    button {
+        width: 48%;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .btn-submit {
+        background-color: #007BFF;
+        color: white;
+    }
+
+    .btn-submit:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-reset {
+        background-color: #e0e0e0;
+        color: black;
+    }
+
+    .btn-reset:hover {
+        background-color: #bdbdbd;
+    }
+
+    .btn-group {
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+</head>
+<body>
+
+
+<div class="background"></div>
+
+<div class="overlay"></div>
+
+
+<div class="form-container">
+    <div class="form-header">
+        <img src="first-photo.jpg" alt="Placement Achievement">
+        <h2>Placement Achievement Form  AUBIT Trichy</h2>
+    </div>
+    <form id="placementForm" novalidate>
+        
+        <div class="form-group">
+            <label for="name">Student Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+            <span class="icon" id="icon-name"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="course">Course</label>
+            <input type="text" id="course" placeholder="e.g. CSE, ECE" required>
+            <span class="icon" id="icon-course"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="batch">Batch</label>
+            <select id="batch" required>
+                <option value="">Select Batch</option>
+                <option>2023</option>
+                <option>2024</option>
+                <option>2025</option>
+                <option>2026</option>
+            </select>
+            <span class="icon" id="icon-batch"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" placeholder="Enter company name" required>
+            <span class="icon" id="icon-company"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="ctc">CTC (in LPA)</label>
+            <input type="number" id="ctc" placeholder="e.g. 5" required>
+            <span class="icon" id="icon-ctc"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" id="email" placeholder="e.g. name@company.com" required>
+            <span class="icon" id="icon-email"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Contact Number</label>
+            <input type="tel" id="phone" placeholder="e.g. 9876543210" required>
+            <span class="icon" id="icon-phone"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="photo">Upload Photo</label>
+            <input type="file" id="photo" accept="image/*" required>
+            <span class="icon" id="icon-photo"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="desc">Short Description</label>
+            <textarea id="desc" rows="3" placeholder="Write a short note" required></textarea>
+            <span class="icon" id="icon-desc"></span>
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-submit">Submit</button>
+            <button type="reset" class="btn-reset">Reset</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+const form = document.getElementById('placementForm');
+
+function setIcon(id, isValid) {
+    const icon = document.getElementById('icon-' + id);
+    if (isValid) {
+        icon.textContent = '✔';
+        icon.classList.add('valid');
+        icon.classList.remove('invalid');
+    } else {
+        icon.textContent = '✖';
+        icon.classList.add('invalid');
+        icon.classList.remove('valid');
+    }
+}
+
+function validateField(id, value) {
+    switch(id) {
+        case "name": 
+            return /^[A-Za-z\s]{3,}$/.test(value); // Only letters/spaces, min length 3
+        case "course": 
+            return /^[A-Za-z\s().-]{2,}$/.test(value); 
+        case "batch": 
+            return value !== ""; 
+        case "company": 
+            return value.length >= 2; 
+        case "ctc": 
+            return parseFloat(value) > 0; 
+        case "email": 
+            return /^[a-z0-9._]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(value); 
+        case "phone": 
+            return /^[0-9]{10}$/.test(value); 
+        case "photo": 
+            return document.getElementById('photo').files.length > 0; 
+        case "desc": 
+            return value.length >= 10; 
+        default: 
+            return false;
+    }
+}
+
+
+form.addEventListener('input', function(e) {
+    const id = e.target.id;
+    const value = (id === "photo") ? "" : e.target.value.trim();
+    setIcon(id, validateField(id, value));
+});
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const fieldMessages = {
+        name: "Please enter at least 3 characters for Student Name.",
+        course: "Please enter a valid Course name (min 2 characters).",
+        batch: "Please select a Batch.",
+        company: "Please enter a valid Company name (min 2 characters).",
+        ctc: "Please enter a valid CTC greater than 0.",
+        email: "Please enter a valid Email ID (e.g., name@example.com).",
+        phone: "Please enter a valid 10-digit Contact Number.",
+        photo: "Please upload a Photo.",
+        desc: "Please enter at least 10 characters in Short Description."
+    };
+
+    const fields = ["name", "course", "batch", "company", "ctc", "email", "phone", "photo", "desc"];
+
+    for (let field of fields) {
+        let value = "";
+        if (field !== "photo") {
+            value = document.getElementById(field).value.trim();
+        }
+        const valid = validateField(field, value);
+        setIcon(field, valid);
+        if (!valid) {
+            alert(fieldMessages[field]);
+            document.getElementById(field).focus();
+            return;
+        }
+    }
+
+    alert("Form submitted successfully!");
+});
+</script>
+
+
+
+</body>
+</html>
